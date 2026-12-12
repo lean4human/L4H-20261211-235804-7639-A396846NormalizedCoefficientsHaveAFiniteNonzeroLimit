@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$, for integers $n\\ge 1$, be the integer sequence defined by the following formal power series identity over $\\mathbb{Q}$.",
+      "id": "sequence-domain-and-existence",
+      "lean_fragment": "  let IsSequence : (ℕ → ℚ) → Prop := fun a =>\n    let H : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n ≤ 1 then 1 else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * a n\n    a 0 = 0 ∧ a 1 = 1 ∧\n      PowerSeries.mk a * H = PowerSeries.X * PowerSeries.derivative (R := ℚ) H\n  (∃ a : ℕ → ℚ, IsSequence a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n\n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{4n}{4n^2-1}a(n)x^n\\right).$$",
+      "id": "formal-logarithmic-equation",
+      "lean_fragment": "    let H : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n ≤ 1 then 1 else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * a n\n    a 0 = 0 ∧ a 1 = 1 ∧\n      PowerSeries.mk a * H = PowerSeries.X * PowerSeries.derivative (R := ℚ) H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized coefficients of the sequence converge to a finite, nonzero limit. In other words, there exists $\\ell\\in\\mathbb{R}$ with $\\ell\\ne 0$ such that\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{4^n\\,n!\\,(n+1)!}=\\ell.$$",
+      "id": "finite-nonzero-real-limit",
+      "lean_fragment": "    ∀ a : ℕ → ℚ, IsSequence a →\n      ∃ L : ℝ, L ≠ 0 ∧\n        Filter.Tendsto\n          (fun n : ℕ => (a n : ℝ) /\n            ((4 : ℝ) ^ n * (Nat.factorial n : ℝ) * (Nat.factorial (n + 1) : ℝ)))\n          Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f5ad874aa025f9043f92d855fffc325fdeccca6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states existence of the sequence through an equivalent formal derivative equation and asks whether its normalized coefficients tend to a nonzero real limit.",
+      "credit": "Paul D. Hanna is the listed author of the OEIS entry. The third comment gives the limit conjecture without a separate signature. Vaclav Kotesovec signed the following, more precise numerical estimate.",
+      "motivation": "The numerical observations suggest that dividing the logarithmic coefficients by the stated factorial and exponential scale yields a finite, nonzero constant. The conjecture would establish that leading asymptotic scale.",
+      "statement": "The normalized coefficients of the sequence converge to a finite, nonzero limit. In other words, there exists $\\ell\\in\\mathbb{R}$ with $\\ell\\ne 0$ such that\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{4^n\\,n!\\,(n+1)!}=\\ell.$$",
+      "title": "A finite nonzero limit for the normalized coefficients of OEIS A396846"
+    },
+    "zh": {
+      "contribution": "Lean 目标用等价的形式导数方程表述数列的存在性，并断言归一化后的系数收敛到某个非零实数。",
+      "credit": "Paul D. Hanna 是整数数列在线百科全书所列的条目作者。提出极限猜想的第三条评论没有单独署名。Vaclav Kotesovec 在紧接其后的署名评论中给出了更精确的数值估计。",
+      "motivation": "数值计算提示，用题面给出的指数因子与两个阶乘的乘积归一化对数生成式的系数，所得比值趋于一个有限的非零常数。该猜想将确定数列的主阶渐近量级。",
+      "statement": "该数列的归一化系数收敛到一个有限非零极限。也就是说，存在实数 $\\ell\\ne 0$ 使得\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{4^n\\,n!\\,(n+1)!}=\\ell.$$",
+      "title": "OEIS 数列 A396846 的归一化系数的有限非零极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235804-7639-A396846NormalizedCoefficientsHaveAFiniteNonzeroLimit",
+  "review_scope": {
+    "boundary_cases": "The degree-zero term is inserted as zero. Degree one of the original logarithmic identity forces the first term to be one. The formula for higher coefficients applies from degree two, where its denominator is nonzero.",
+    "correspondence": {
+      "conclusion": "At indices tending to infinity, the ratio of a term to the product of the corresponding power of four and the two consecutive factorials converges to a nonzero real number.",
+      "correspondence": "The formal derivative multiplied by the indeterminate converts the divided coefficients into ordinary coefficients. Multiplying by the logarithm argument gives the displayed Lean equation. The argument is a unit and integration with zero constant recovers the logarithmic identity over the rationals.",
+      "definitions": "The formal logarithm is taken at a series with constant coefficient one. Its positive coefficients are the sequence terms divided by their indices. The argument has linear coefficient one and the published rational weights from degree two.",
+      "hypotheses": "The problem concerns the positive-index integer sequence specified by the published generating identity. Lean realizes it through the equivalent normalized rational power series equation.",
+      "reviewer": "site-review-BSrkeMf3DagyJq9lPwFyKiBdgpYrnDusoqhIfr7sKzo",
+      "scope": "The third comment supplies the independent limit conjecture. Its finite-index example and the following signed approximation provide numerical motivation. The first and second comments pose separate congruence conjectures.",
+      "source_statement": "The third comment of OEIS A396846 conjectures a finite nonzero limit after the stated factorial normalization. The first formula and the offset identify the sequence."
+    },
+    "dependencies": "The only external facts used in the source comparison are the published definition and the fixed proofs of the defining equation, coefficient shape and uniqueness. The asymptotic claim is the independent proof obligation.",
+    "domains": "The original coefficients are integers indexed from one. The fixed integer construction and rational uniqueness identify them with every Lean solution. The normalization and limit take place in the real numbers.",
+    "nonvacuity": "An integer sequence and its defining power series are constructed upstream. Coefficient comparison and the rational identity show that its rational image satisfies the defining equations, and the target also asserts existence explicitly.",
+    "preparer": "site-publication-7f5ad874aa025f9043f92d855fffc325fdeccca6",
+    "reviewer": "site-review-BSrkeMf3DagyJq9lPwFyKiBdgpYrnDusoqhIfr7sKzo",
+    "source_sha256": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122",
+    "target_digest": "443c7d9f0c417b2957359bd81facf07b11cdd74e98d0456794569c8e0c52d230"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Third comment in OEIS entry A396846, with the sequence defined by the first formula.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the listed author of the entry. Vaclav Kotesovec supplied the more precise numerical estimate in the following comment.",
+    "revision": "7f5ad874aa025f9043f92d855fffc325fdeccca6",
+    "sha256": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122"
+  },
+  "source_digest": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122",
+  "sources": {
+    "README.md": {
+      "sha256": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let IsSequence : (ℕ → ℚ) → Prop := fun a =>\n    let H : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n ≤ 1 then 1 else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * a n\n    a 0 = 0 ∧ a 1 = 1 ∧\n      PowerSeries.mk a * H = PowerSeries.X * PowerSeries.derivative (R := ℚ) H\n  (∃ a : ℕ → ℚ, IsSequence a) ∧\n    ∀ a : ℕ → ℚ, IsSequence a →\n      ∃ L : ℝ, L ≠ 0 ∧\n        Filter.Tendsto\n          (fun n : ℕ => (a n : ℝ) /\n            ((4 : ℝ) ^ n * (Nat.factorial n : ℝ) * (Nat.factorial (n + 1) : ℝ)))\n          Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "443c7d9f0c417b2957359bd81facf07b11cdd74e98d0456794569c8e0c52d230"
+  },
+  "target_id": "proposition"
+}
