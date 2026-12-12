@@ -24,6 +24,30 @@
           "value": "该猜想确定 Hanna 的对数生成函数所定义数列的主阶渐近量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero term is inserted as zero. Degree one of the original logarithmic identity forces the first term to be one. The formula for higher coefficients applies from degree two, where its denominator is nonzero.",
+        "correspondence": {
+          "conclusion": "At indices tending to infinity, the ratio of a term to the product of the corresponding power of four and the two consecutive factorials converges to a nonzero real number.",
+          "correspondence": "The formal derivative multiplied by the indeterminate converts the divided coefficients into ordinary coefficients. Multiplying by the logarithm argument gives the displayed Lean equation. The argument is a unit and integration with zero constant recovers the logarithmic identity over the rationals.",
+          "definitions": "The formal logarithm is taken at a series with constant coefficient one. Its positive coefficients are the sequence terms divided by their indices. The argument has linear coefficient one and the published rational weights from degree two.",
+          "hypotheses": "The problem concerns the positive-index integer sequence specified by the published generating identity. Lean realizes it through the equivalent normalized rational power series equation.",
+          "reviewer": "site-review-BSrkeMf3DagyJq9lPwFyKiBdgpYrnDusoqhIfr7sKzo",
+          "scope": "The third comment supplies the independent limit conjecture. Its finite-index example and the following signed approximation provide numerical motivation. The first and second comments pose separate congruence conjectures.",
+          "source_statement": "The third comment of OEIS A396846 conjectures a finite nonzero limit after the stated factorial normalization. The first formula and the offset identify the sequence."
+        },
+        "dependencies": "The only external facts used in the source comparison are the published definition and the fixed proofs of the defining equation, coefficient shape and uniqueness. The asymptotic claim is the independent proof obligation.",
+        "domains": "The original coefficients are integers indexed from one. The fixed integer construction and rational uniqueness identify them with every Lean solution. The normalization and limit take place in the real numbers.",
+        "evidence": {
+          "audit_sha256": "1531e902868f5af6fd068a0542dd4e54287ac84204b5708b2b14986da5646315",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d1acc58c6a392a925f329c1fcdb7283df037f8718233bd5befda5c83cb75aba"
+        },
+        "nonvacuity": "An integer sequence and its defining power series are constructed upstream. Coefficient comparison and the rational identity show that its rational image satisfies the defining equations, and the target also asserts existence explicitly.",
+        "preparer": "site-publication-7f5ad874aa025f9043f92d855fffc325fdeccca6",
+        "reviewer": "site-review-BSrkeMf3DagyJq9lPwFyKiBdgpYrnDusoqhIfr7sKzo",
+        "source_sha256": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122",
+        "target_digest": "443c7d9f0c417b2957359bd81facf07b11cdd74e98d0456794569c8e0c52d230"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7f5ad874aa025f9043f92d855fffc325fdeccca6",
         "sha256": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "443c7d9f0c417b2957359bd81facf07b11cdd74e98d0456794569c8e0c52d230"
     }
   }
