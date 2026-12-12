@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean inserts zero at the extra index zero. The degree-one term of the logarithm has coefficient one, hence the first sequence term is fixed as one.",
+      "clause": "sequence-domain-and-existence",
+      "conclusion": "The frozen proposition requires an actual sequence satisfying the same formal identity. The rational representation recovers exactly the positive-index integer sequence described in the manuscript.",
+      "definitions": "Lean assigns the sequence the ordinary coefficients of a power series and uses a second series for the argument of the logarithm. The integer terms embed into the rational coefficient field.",
+      "dependencies": "The upstream integer construction, logarithmic derivative identity, rational identity, weighted coefficient formula and rational uniqueness establish the correspondence of the sequence.",
+      "hypotheses": "The defining relation is imposed at all degrees, with the constant and linear coefficients of the logarithm argument fixed by the text. The original sequence begins at index one.",
+      "nonvacuity": "The fixed integer sequence satisfies the defining identity after casting into the rationals. The explicit existential conjunct also rules out an empty family of admissible sequences.",
+      "quantifiers": "The first conjunct asserts the existence of a rational sequence satisfying the exact normalized relation. Rational uniqueness identifies every such sequence with the published integer sequence.",
+      "scope_and_credit": "The defining formula and the positive starting index are from OEIS A396846, whose listed entry author is Paul D. Hanna. The fixed Trureturing declarations support the sequence identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original series has zero constant term. The linear coefficient gives the first term, while the denominator of the logarithm argument weight stays nonzero at every degree where the weight is used.",
+      "clause": "formal-logarithmic-equation",
+      "conclusion": "Taking the formal derivative and multiplying by the indeterminate and the logarithm argument yields the exact power series equation in Lean. Integration with zero constant gives the converse.",
+      "definitions": "The left side divides each term by its index. The right side is the formal logarithm of a series with constant and linear coefficients one and the specified higher coefficients.",
+      "dependencies": "The equivalence uses formal differentiation, the logarithmic derivative for a series with constant one, and the uniqueness of the primitive with prescribed constant term over the rationals.",
+      "hypotheses": "The constant coefficient one makes the logarithm argument invertible. Working over the rationals allows formal integration and division by positive indices.",
+      "nonvacuity": "The fixed construction supplies an integer series solving the logarithmic derivative equation. Its rational cast has the two required initial coefficients and the higher coefficient shape from the source.",
+      "quantifiers": "The coefficient equation applies at every degree. The summation on the left starts at one and the weighted part of the logarithm argument starts at degree two.",
+      "scope_and_credit": "The equation comes from the first formula in OEIS A396846. The fixed Trureturing declarations justify its formulation by differentiation and identify its coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index-zero term lies outside the original indexing. Its added value leaves the limit of the positive-index tail intact. Both factorials and the power of four are defined at zero.",
+      "clause": "finite-nonzero-real-limit",
+      "conclusion": "The frozen target asserts convergence to a nonzero real number. This gives the finite and nonzero direction of the conjecture posed in the third comment.",
+      "definitions": "The normalized coefficient divides the real cast of the term by the power of four at the same index, the factorial of that index, and the factorial of its successor.",
+      "dependencies": "The correspondence uses rational uniqueness for the defining equation and the definition of convergence along the natural numbers. The supplied fixed results address the sequence and the separate congruence claim.",
+      "hypotheses": "The limit concerns the sequence specified by the generating identity and uses the natural number index tending to infinity. The denominator is positive at every index.",
+      "nonvacuity": "The existence conjunct supplies an admissible sequence and the fixed upstream construction gives a concrete integer instance. The limit claim therefore applies to the designated sequence.",
+      "quantifiers": "For every sequence satisfying the defining equation, Lean requires existence of a nonzero real limit. Uniqueness identifies this universal instance with the single sequence in the source.",
+      "scope_and_credit": "The unsigned third comment poses the limit observation. Paul D. Hanna is the listed entry author, and Vaclav Kotesovec signed the following numerical estimate. The observation asks whether a nonzero real limit exists.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d1acc58c6a392a925f329c1fcdb7283df037f8718233bd5befda5c83cb75aba",
+  "repository": "lean4human/L4H-20261211-235804-7639-A396846NormalizedCoefficientsHaveAFiniteNonzeroLimit",
+  "reviewer_operation": "site-review-BSrkeMf3DagyJq9lPwFyKiBdgpYrnDusoqhIfr7sKzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the positive index, integer sequence, complete first logarithmic formula and the exact normalization in the third comment of OEIS A396846. The Lean equation and the logarithmic equation determine the same coefficients. The existential and universal clauses express a nonempty family with a unique member, whose ratio tends to a finite nonzero real limit. The reported numerical values support the conjecture and the first two comments state separate congruence propositions.",
+  "source_digest": "9a527f95a3a92e9791a6210ab57c333a0dfff1ba85cff5af6ddac52ce7349122",
+  "target_id": "proposition"
+}
